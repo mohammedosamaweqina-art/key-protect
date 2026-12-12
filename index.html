@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LIFEKEY</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html5-qrcode/2.3.8/html5-qrcode.min.js"></script>
+<style>
+:root{--navy:#0b2447;--teal:#0a9d9a;--red:#c8102e;--bg:#fff;--line:#dbe5ee}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 "Segoe UI",Tahoma,sans-serif;color:var(--navy);background:var(--bg)}
+header{background:var(--navy);color:#fff;padding:12px 5%;display:flex;gap:10px;align-items:center}header b{font-size:22px;margin-inline-end:auto;letter-spacing:1px}
+main{max-width:760px;margin:auto;padding:20px}
+section{border-top:3px solid var(--teal);padding:8px 0 20px;margin-top:20px}
+input,textarea,select{width:100%;padding:10px;margin:4px 0 12px;border:1px solid var(--line);border-radius:6px;font:inherit}
+button{background:var(--teal);color:#fff;border:0;border-radius:6px;padding:10px 18px;font:inherit;cursor:pointer;margin:2px}
+.alt{background:#fff;color:var(--navy);border:1px solid var(--line)}
+.band{background:var(--red);color:#fff;padding:16px;border-radius:8px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.blood{font-size:44px;font-weight:800}.warn{background:#fff4d6;padding:10px;border-radius:6px}
+.row{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:6px 0}
+.pre{white-space:pre-wrap;overflow-wrap:anywhere}#qr{width:220px;max-width:100%}
+.card{display:none}
+@media print{header,section,main>*:not(.card){display:none!important}.card{display:block;border:2px solid #000;padding:12px;max-width:360px;font-size:13px}}
+</style></head><body>
+<header><b>✚ LIFEKEY</b><button id="lang" class="alt"></button><button id="out" class="alt" hidden></button></header><main id="m"></main>
+<script>
+let L=localStorage.lang||'ar';
+const T={ar:{login:'تسجيل الدخول',reg:'إنشاء حساب',email:'البريد الإلكتروني',password:'كلمة المرور (8 أحرف على الأقل)',name:'الاسم الكامل',role:'نوع الحساب',patient:'مريض',doctor:'طبيب',hospital:'مستشفى',license:'رقم الترخيص (للطبيب والمستشفى)',out:'خروج',
+dob:'تاريخ الميلاد',gender:'النوع',blood:'فصيلة الدم',phone:'الهاتف',address:'العنوان',emergency:'جهات اتصال الطوارئ',diseases:'الأمراض المزمنة',allergies:'الحساسية',meds:'الأدوية الحالية والجرعات',warnings:'تحذيرات مهمة',treating:'الطبيب المعالج',history:'التاريخ المرضي',
+save:'حفظ',saved:'تم الحفظ',share:'أسمح للأطباء والمستشفيات المعتمدين بعرض مستنداتي',docs:'المستندات الطبية',del:'حذف',print:'طباعة بطاقة الطوارئ',dl:'تحميل الرمز',revoke:'إلغاء الرمز وإنشاء جديد',logs:'سجل الوصول',updated:'آخر تحديث',stale:'بياناتك لم تُحدّث منذ أكثر من 6 أشهر. راجعها.',
+pending:'حسابك في انتظار التحقق من الإدارة.',scan:'مسح الرمز بالكاميرا',paste:'أو الصق رابط الرمز',open:'فتح الملف',reason:'سبب الوصول',unver:'بيانات أدخلها المريض ولم يتم التحقق منها طبياً. لا تغني عن الفحص ولا تصرح بأي إجراء أو دواء.',age:'العمر',sure:'تأكيد؟ البطاقة القديمة لن تعمل.',report:'للإبلاغ عن خطأ، أبلغ المريض أو طبيبه المعالج.'},
+en:{login:'Log in',reg:'Create account',email:'Email',password:'Password (8+ characters)',name:'Full name',role:'Account type',patient:'Patient',doctor:'Doctor',hospital:'Hospital',license:'License number (doctor/hospital)',out:'Log out',
+dob:'Date of birth',gender:'Gender',blood:'Blood type',phone:'Phone',address:'Address',emergency:'Emergency contacts',diseases:'Chronic diseases',allergies:'Allergies',meds:'Current medications and doses',warnings:'Medical warnings',treating:'Treating doctor',history:'Medical history',
+save:'Save',saved:'Saved',share:'Let verified doctors and hospitals view my documents',docs:'Medical documents',del:'Delete',print:'Print emergency card',dl:'Download QR',revoke:'Revoke and create new QR',logs:'Access log',updated:'Last updated',stale:'Not updated for over 6 months. Please review.',
+pending:'Your account is awaiting verification.',scan:'Scan with camera',paste:'Or paste the QR link',open:'Open profile',reason:'Reason for access',unver:'Patient-entered and not medically verified. Does not replace examination or authorize any procedure or medication.',age:'Age',sure:'Confirm? The old card will stop working.',report:'To report an error, tell the patient or their treating doctor.'}};
+const t=k=>T[L][k], $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+async function api(p,b){const r=await fetch('/api/'+p,b?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}:{});const d=await r.json();if(!r.ok)throw Error(d.error);return d}
+const act=f=>async()=>{try{await f()}catch(e){alert(e.message)}};
+const on=(s,f)=>{const e=$(s);if(e)e.onclick=act(f)};
+const F=['dob','gender','blood','phone','address','emergency','diseases','allergies','meds','warnings','treating','history'];
+const inp=(id,type='text',v='')=>`<label>${t(id)}<input id="${id}" type="${type}" value="${esc(v)}"></label>`;
+const when=d=>new Date(d).toLocaleString(L);
+const rows=p=>F.filter(k=>p[k]&&k!=='blood'&&k!=='dob').map(k=>`<section><b>${t(k)}</b><div class="pre">${esc(p[k])}</div></section>`).join('');
+
+async function render(){
+ document.documentElement.lang=L;document.documentElement.dir=L==='ar'?'rtl':'ltr';
+ $('#lang').textContent=L==='ar'?'English':'العربية';$('#out').textContent=t('out');
+ const m=$('#m');
+ if(location.hash.startsWith('#e/'))return emergency(location.hash.slice(3));
+ let me;try{me=await api('me')}catch{$('#out').hidden=true;return auth()}
+ $('#out').hidden=false;
+ if(me.role==='patient')return patient(me);
+ if(!me.approved){m.innerHTML=`<p class="warn">${t('pending')}</p>`;return}
+ m.innerHTML=`<h2>${esc(me.name)}</h2><button id="scan">${t('scan')}</button><div id="cam"></div>${inp('paste')}<button id="open">${t('open')}</button>
+ <section><h3>${t('logs')}</h3>${me.logs.map(l=>`<div class="row"><span>${esc(l.patient)}: ${esc(l.reason)}</span><small>${when(l.at)}</small></div>`).join('')}</section>`;
+ const go=s=>{const k=s.split('#e/')[1];if(k)location.hash='e/'+k};
+ on('#open',()=>go($('#paste').value));
+ on('#scan',async()=>{const c=new Html5Qrcode('cam');await c.start({facingMode:'environment'},{fps:10,qrbox:220},async s=>{await c.stop();go(s)})});
+}
+function auth(){
+ $('#m').innerHTML=`<h2>${t('login')}</h2>${inp('email','email')}${inp('password','password')}<button id="login">${t('login')}</button>
+ <section><h3>${t('reg')}</h3>${inp('name')}<label>${t('role')}<select id="role">${['patient','doctor','hospital'].map(r=>`<option value="${r}">${t(r)}</option>`).join('')}</select></label>${inp('license')}<button id="reg">${t('reg')}</button></section>`;
+ const go=p=>async()=>{await api(p,{email:$('#email').value,password:$('#password').value,name:$('#name').value,role:$('#role').value,license:$('#license').value});render()};
+ on('#login',go('login'));on('#reg',go('register'));
+}
+function patient(me){
+ const p=me.profile;
+ $('#m').innerHTML=`<h2>${esc(me.name)}</h2>${Date.now()-new Date(me.updated)>15552e6?`<p class="warn">${t('stale')}</p>`:''}<small>${t('updated')}: ${when(me.updated)}</small><br>
+ <img id="qr" src="${me.qr}" alt="QR"><br><button id="print">${t('print')}</button><a href="${me.qr}" download="lifekey-qr.png"><button class="alt">${t('dl')}</button></a><button id="revoke" class="alt">${t('revoke')}</button>
+ <div class="card"><b>✚ LIFEKEY: ${esc(me.name)}</b><br><img src="${me.qr}" width="140"><br>${['blood','diseases','allergies','meds','emergency'].map(k=>`<b>${t(k)}:</b> ${esc(p[k])}<br>`).join('')}<small>${t('updated')}: ${when(me.updated)}</small></div>
+ <section>${F.map(k=>['dob','gender','blood','phone','address'].includes(k)?inp(k,k==='dob'?'date':'text',p[k]):`<label>${t(k)}<textarea id="${k}">${esc(p[k])}</textarea></label>`).join('')}
+ <label><input id="share" type="checkbox" style="width:auto" ${me.share?'checked':''}> ${t('share')}</label><br><button id="save">${t('save')}</button></section>
+ <section><h3>${t('docs')}</h3><input type="file" id="file" accept=".pdf,image/*">${me.docs.map(d=>`<div class="row"><a href="/api/doc?id=${d.id}">${esc(d.name)}</a><button class="alt" data-del="${d.id}">${t('del')}</button></div>`).join('')}</section>
+ <section><h3>${t('logs')}</h3>${me.logs.map(l=>`<div class="row"><span>${esc(l.who)}: ${esc(l.reason)}</span><small>${when(l.at)}</small></div>`).join('')}</section>`;
+ on('#print',()=>print());
+ on('#save',async()=>{await api('profile',{profile:Object.fromEntries(F.map(k=>[k,$('#'+k).value])),share:$('#share').checked});alert(t('saved'));render()});
+ on('#revoke',async()=>{if(confirm(t('sure'))){await api('revoke',{});render()}});
+ $('#file').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=act(async()=>{await api('upload',{name:f.name,data:r.result.split(',')[1]});render()});r.readAsDataURL(f)};
+ document.querySelectorAll('[data-del]').forEach(b=>b.onclick=act(async()=>{await api('delete',{id:+b.dataset.del});render()}));
+}
+async function emergency(token){
+ const m=$('#m');
+ try{const d=await api('emergency',{token}),p=d.profile,age=p.dob?Math.floor((Date.now()-new Date(p.dob))/31557600000):'?';
+ m.innerHTML=`<div class="band"><div><h2>${esc(d.name)}</h2>${t('age')}: ${age}</div><div><small>${t('blood')}</small><div class="blood">${esc(p.blood||'?')}</div></div></div>
+ <p class="warn">${t('unver')}<br>${t('updated')}: ${when(d.updated)}<br>${t('report')}</p>${rows(p)}
+ ${d.docs.map(x=>`<div class="row"><a href="/api/doc?id=${x.id}&t=${esc(d.token)}">${esc(x.name)}</a></div>`).join('')}`}
+ catch(e){m.innerHTML=`<p class="warn">${esc(e.message)}</p>`}
+}
+$('#lang').onclick=()=>{L=localStorage.lang=L==='ar'?'en':'ar';render()};
+$('#out').onclick=act(async()=>{await api('logout',{});location.hash='';render()});
+onhashchange=render;render();
+</script></body></html>

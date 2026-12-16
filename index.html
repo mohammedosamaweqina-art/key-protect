@@ -1,88 +1,140 @@
-<!doctype html>
-<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LIFEKEY</title>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html5-qrcode/2.3.8/html5-qrcode.min.js"></script>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Visual Learn — Learn Differently. See Clearly.</title><link rel="icon" href="/logo.png"><meta name="description" content="Visual Learn — Learn Differently. See Clearly. AI-powered educational visuals from any lesson.">
 <style>
-:root{--navy:#0b2447;--teal:#0a9d9a;--red:#c8102e;--bg:#fff;--line:#dbe5ee}
-*{box-sizing:border-box}body{margin:0;font:16px/1.6 "Segoe UI",Tahoma,sans-serif;color:var(--navy);background:var(--bg)}
-header{background:var(--navy);color:#fff;padding:12px 5%;display:flex;gap:10px;align-items:center}header b{font-size:22px;margin-inline-end:auto;letter-spacing:1px}
-main{max-width:760px;margin:auto;padding:20px}
-section{border-top:3px solid var(--teal);padding:8px 0 20px;margin-top:20px}
-input,textarea,select{width:100%;padding:10px;margin:4px 0 12px;border:1px solid var(--line);border-radius:6px;font:inherit}
-button{background:var(--teal);color:#fff;border:0;border-radius:6px;padding:10px 18px;font:inherit;cursor:pointer;margin:2px}
-.alt{background:#fff;color:var(--navy);border:1px solid var(--line)}
-.band{background:var(--red);color:#fff;padding:16px;border-radius:8px;display:flex;justify-content:space-between;align-items:center;gap:10px}
-.blood{font-size:44px;font-weight:800}.warn{background:#fff4d6;padding:10px;border-radius:6px}
-.row{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:6px 0}
-.pre{white-space:pre-wrap;overflow-wrap:anywhere}#qr{width:220px;max-width:100%}
-.card{display:none}
-@media print{header,section,main>*:not(.card){display:none!important}.card{display:block;border:2px solid #000;padding:12px;max-width:360px;font-size:13px}}
+:root{--bg:#f4f8fd;--card:#fff;--tx:#14233a;--mut:#5b6b82;--bd:#dbe4f0;--a:#2fa8e0;--b:#3b5fd0;--g:linear-gradient(135deg,#2fa8e0,#3b5fd0);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1626;--card:#16223a;--tx:#e8eefb;--mut:#9fb0cc;--bd:#26365a}}
+:root[data-theme="dark"]{--bg:#0e1626;--card:#16223a;--tx:#e8eefb;--mut:#9fb0cc;--bd:#26365a}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif}
+header{display:flex;align-items:center;gap:12px;padding:12px 20px;background:var(--card);border-bottom:1px solid var(--bd);position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+header img{height:48px}.brand b{font-size:1.35rem;background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent;display:block;line-height:1.1}.brand small{color:var(--mut)}
+nav{margin-left:auto;display:flex;gap:6px}nav a{padding:6px 12px;border-radius:99px;color:var(--mut);text-decoration:none;font-size:.9rem}nav a.on{background:var(--g);color:#fff}
+main{max-width:980px;margin:0 auto;padding:20px}
+.hero{text-align:center;padding:24px 0}.hero h1{margin:0;font-size:2rem}.hero p{color:var(--mut);max-width:620px;margin:8px auto}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:18px;margin-bottom:16px}
+.drop{border:2px dashed var(--a);border-radius:14px;padding:24px;text-align:center;cursor:pointer;color:var(--mut)}.drop.has{border-style:solid;color:var(--tx)}
+textarea{width:100%;min-height:110px;margin-top:12px;border:1px solid var(--bd);border-radius:12px;padding:10px;background:var(--bg);color:var(--tx);font:inherit}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.chips label{border:1px solid var(--bd);padding:6px 12px;border-radius:99px;cursor:pointer;font-size:.9rem}.chips input{display:none}.chips label:has(input:checked){background:var(--g);color:#fff;border-color:transparent}
+button.go{background:var(--g);color:#fff;border:0;border-radius:12px;padding:12px 26px;font:600 1rem system-ui,sans-serif;cursor:pointer;width:100%}button:disabled{opacity:.5}
+.tabs{display:flex;gap:8px;overflow-x:auto;margin-bottom:14px}.tabs button{border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:99px;padding:7px 16px;cursor:pointer;white-space:nowrap}.tabs button.on{background:var(--g);color:#fff;border-color:transparent}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.pt{border-top:4px solid var(--a);background:var(--card);border-radius:12px;padding:14px;border-left:1px solid var(--bd);border-right:1px solid var(--bd);border-bottom:1px solid var(--bd)}.pt .e{font-size:1.8rem}.pt h3{margin:4px 0}.pt p{margin:0;color:var(--mut);font-size:.93rem}
+.stats{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:14px}.st{flex:1;min-width:130px;text-align:center;background:var(--g);color:#fff;border-radius:14px;padding:14px}.st b{font-size:1.6rem;display:block}
+.fc{perspective:900px;height:170px;cursor:pointer}.fc div{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}.fc.f div{transform:rotateY(180deg)}.fc span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:14px;border-radius:14px;backface-visibility:hidden;border:1px solid var(--bd);background:var(--card)}.fc span+span{transform:rotateY(180deg);background:var(--g);color:#fff}
+.flow{display:flex;flex-direction:column;gap:0}.fl{display:flex;gap:12px}.fl i{flex:none;width:36px;height:36px;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;font-style:normal;font-weight:700}.fl div{flex:1;border-left:2px solid var(--a);padding:0 0 18px 14px;margin-left:-30px;padding-left:44px}
+.mm{overflow-x:auto}.mm svg{min-width:720px;width:100%}.err{color:#d64545}
+#ld[hidden]{display:none!important}#ld{position:fixed;inset:0;background:var(--bg);display:grid;place-items:center;z-index:20;text-align:center;transition:opacity .4s}#ld img{height:120px;animation:p 1.2s infinite}@keyframes p{50%{transform:scale(1.08)}}
+button.sm{border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:10px;padding:8px 14px;cursor:pointer;font:inherit;font-size:.9rem}button.sm:hover{border-color:var(--a)}.bar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}.drop.dg{background:rgba(47,168,224,.12)}#ts{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:10px 18px;border-radius:99px;z-index:30;font-size:.9rem;max-width:90%}.row{display:flex;gap:8px;flex-wrap:wrap}.row .go{flex:1;min-width:200px}.stage{position:relative;height:400px;border-radius:18px;background:var(--g);color:#fff;overflow:hidden}.scene{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:24px;text-align:center;opacity:0;transform:translateY(26px) scale(.96);transition:opacity .6s,transform .6s;pointer-events:none}.scene.on{opacity:1;transform:none}.scene h2,.scene h3,.scene p{margin:0}.scene .big{font-size:4.2rem;line-height:1.1}.scene.on .big{animation:pop .8s both}.scene.on .rv{animation:up .6s both;animation-delay:calc(var(--i,0)*.3s + .15s)}.rv{opacity:0}@keyframes pop{0%{transform:scale(0) rotate(-25deg)}70%{transform:scale(1.25) rotate(6deg)}100%{transform:none}}@keyframes up{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}.r2{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}.cp{background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.5);border-radius:14px;padding:10px 16px}.scene.on .pulse{animation:pl 1.6s infinite}@keyframes pl{50%{transform:scale(1.1)}}.pulse{background:#fff;color:#3b5fd0;font-weight:700;border-radius:99px;padding:12px 26px;font-size:1.2rem}.fls{display:flex;flex-direction:column;gap:8px;align-items:flex-start;text-align:left}.fls i{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#fff;color:#3b5fd0;font-style:normal;font-weight:700;margin-inline-end:8px}.pg{height:6px;background:var(--bd);border-radius:9px;margin-top:10px;overflow:hidden}.pg i{display:block;height:100%;width:0;background:var(--g);transition:width .4s}footer{text-align:center;color:var(--mut);padding:24px;font-size:.85rem}
 </style></head><body>
-<header><b>✚ LIFEKEY</b><button id="lang" class="alt"></button><button id="out" class="alt" hidden></button></header><main id="m"></main>
+<div id="ld"><div><img src="/logo.png" alt="Visual Learn"><h2 id="lt">Visual Learn</h2><p style="color:var(--mut)" id="ls">Learn Differently. See Clearly.</p></div></div>
+<header><img src="/logo.png" alt="Visual Learn logo"><div class="brand"><b>Visual Learn</b><small>Learn Differently. See Clearly.</small></div><nav><a href="#" id="th" title="Light / dark">🌓</a><a href="#home" class="on" id="n1">Studio</a><a href="#about" id="n2">About</a></nav></header>
+<main id="home">
+<section class="hero"><h1>Turn any lesson into visuals</h1><p>Upload a document, image or paste any text. Visual Learn analyzes it and builds infographics, mind maps, diagrams, summaries and flashcards.</p></section>
+<section class="card"><div class="drop" id="dz">📎 Click to upload a lesson (image, PDF or text file)</div><input type="file" id="fi" accept="image/*,application/pdf,.txt,.md,.csv,.json" hidden>
+<textarea id="tx" placeholder="…or paste any lesson text here"></textarea>
+<div class="chips" id="ch"></div><div class="row"><button class="go" id="go">✨ Create my visuals</button><button class="sm" id="sm">📖 Try a sample lesson</button><button class="sm" id="cl">🗑 Clear</button></div><p class="err" id="er"></p></section>
+<section id="out" hidden><h2 id="ot" style="margin-top:0"></h2><div class="bar"><button class="sm" id="rg">🔄 Regenerate</button><button class="sm" id="dl">⬇️ Download notes</button><button class="sm" id="nw">➕ New lesson</button></div><div class="tabs" id="tb"></div><div id="vw"></div></section>
+</main>
+<main id="about" hidden><section class="card"><h2>About Visual Learn</h2><p>Visual Learn is an AI-powered educational platform. Upload any lesson without picking a subject, grade or curriculum, and it is analyzed automatically and turned into clear, engaging visual study material.</p><p>Supports images, PDFs and text. For Word files, copy the text into the box on the Studio page.</p></section></main>
+<footer>© Visual Learn — Learn Differently. See Clearly.</footer>
 <script>
-let L=localStorage.lang||'ar';
-const T={ar:{login:'تسجيل الدخول',reg:'إنشاء حساب',email:'البريد الإلكتروني',password:'كلمة المرور (8 أحرف على الأقل)',name:'الاسم الكامل',role:'نوع الحساب',patient:'مريض',doctor:'طبيب',hospital:'مستشفى',license:'رقم الترخيص (للطبيب والمستشفى)',out:'خروج',
-dob:'تاريخ الميلاد',gender:'النوع',blood:'فصيلة الدم',phone:'الهاتف',address:'العنوان',emergency:'جهات اتصال الطوارئ',diseases:'الأمراض المزمنة',allergies:'الحساسية',meds:'الأدوية الحالية والجرعات',warnings:'تحذيرات مهمة',treating:'الطبيب المعالج',history:'التاريخ المرضي',
-save:'حفظ',saved:'تم الحفظ',share:'أسمح للأطباء والمستشفيات المعتمدين بعرض مستنداتي',docs:'المستندات الطبية',del:'حذف',print:'طباعة بطاقة الطوارئ',dl:'تحميل الرمز',revoke:'إلغاء الرمز وإنشاء جديد',logs:'سجل الوصول',updated:'آخر تحديث',stale:'بياناتك لم تُحدّث منذ أكثر من 6 أشهر. راجعها.',
-pending:'حسابك في انتظار التحقق من الإدارة.',scan:'مسح الرمز بالكاميرا',paste:'أو الصق رابط الرمز',open:'فتح الملف',reason:'سبب الوصول',unver:'بيانات أدخلها المريض ولم يتم التحقق منها طبياً. لا تغني عن الفحص ولا تصرح بأي إجراء أو دواء.',age:'العمر',sure:'تأكيد؟ البطاقة القديمة لن تعمل.',report:'للإبلاغ عن خطأ، أبلغ المريض أو طبيبه المعالج.'},
-en:{login:'Log in',reg:'Create account',email:'Email',password:'Password (8+ characters)',name:'Full name',role:'Account type',patient:'Patient',doctor:'Doctor',hospital:'Hospital',license:'License number (doctor/hospital)',out:'Log out',
-dob:'Date of birth',gender:'Gender',blood:'Blood type',phone:'Phone',address:'Address',emergency:'Emergency contacts',diseases:'Chronic diseases',allergies:'Allergies',meds:'Current medications and doses',warnings:'Medical warnings',treating:'Treating doctor',history:'Medical history',
-save:'Save',saved:'Saved',share:'Let verified doctors and hospitals view my documents',docs:'Medical documents',del:'Delete',print:'Print emergency card',dl:'Download QR',revoke:'Revoke and create new QR',logs:'Access log',updated:'Last updated',stale:'Not updated for over 6 months. Please review.',
-pending:'Your account is awaiting verification.',scan:'Scan with camera',paste:'Or paste the QR link',open:'Open profile',reason:'Reason for access',unver:'Patient-entered and not medically verified. Does not replace examination or authorize any procedure or medication.',age:'Age',sure:'Confirm? The old card will stop working.',report:'To report an error, tell the patient or their treating doctor.'}};
-const t=k=>T[L][k], $=s=>document.querySelector(s);
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-async function api(p,b){const r=await fetch('/api/'+p,b?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}:{});const d=await r.json();if(!r.ok)throw Error(d.error);return d}
-const act=f=>async()=>{try{await f()}catch(e){alert(e.message)}};
-const on=(s,f)=>{const e=$(s);if(e)e.onclick=act(f)};
-const F=['dob','gender','blood','phone','address','emergency','diseases','allergies','meds','warnings','treating','history'];
-const inp=(id,type='text',v='')=>`<label>${t(id)}<input id="${id}" type="${type}" value="${esc(v)}"></label>`;
-const when=d=>new Date(d).toLocaleString(L);
-const rows=p=>F.filter(k=>p[k]&&k!=='blood'&&k!=='dob').map(k=>`<section><b>${t(k)}</b><div class="pre">${esc(p[k])}</div></section>`).join('');
-
-async function render(){
- document.documentElement.lang=L;document.documentElement.dir=L==='ar'?'rtl':'ltr';
- $('#lang').textContent=L==='ar'?'English':'العربية';$('#out').textContent=t('out');
- const m=$('#m');
- if(location.hash.startsWith('#e/'))return emergency(location.hash.slice(3));
- let me;try{me=await api('me')}catch{$('#out').hidden=true;return auth()}
- $('#out').hidden=false;
- if(me.role==='patient')return patient(me);
- if(!me.approved){m.innerHTML=`<p class="warn">${t('pending')}</p>`;return}
- m.innerHTML=`<h2>${esc(me.name)}</h2><button id="scan">${t('scan')}</button><div id="cam"></div>${inp('paste')}<button id="open">${t('open')}</button>
- <section><h3>${t('logs')}</h3>${me.logs.map(l=>`<div class="row"><span>${esc(l.patient)}: ${esc(l.reason)}</span><small>${when(l.at)}</small></div>`).join('')}</section>`;
- const go=s=>{const k=s.split('#e/')[1];if(k)location.hash='e/'+k};
- on('#open',()=>go($('#paste').value));
- on('#scan',async()=>{const c=new Html5Qrcode('cam');await c.start({facingMode:'environment'},{fps:10,qrbox:220},async s=>{await c.stop();go(s)})});
+const $=id=>document.getElementById(id),E=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const K=[["motion","🎬 Motion"],["info","📊 Infographic"],["mind","🧠 Mind map"],["flow","🔀 Diagram"],["sum","📝 Summary"],["cards","🃏 Flashcards"]];
+$("ch").innerHTML=K.map(k=>`<label><input type="checkbox" value="${k[0]}" checked>${k[1]}</label>`).join("");
+let file=null,D=null;
+const hideLd=()=>{$("ld").style.opacity=0;setTimeout(()=>{if($("ld").style.opacity==="0")$("ld").hidden=true},400)},showLd=m=>{$("ld").hidden=false;$("ld").style.opacity=1;$("ls").textContent=m};
+const toast=m=>{let d=$("ts");if(!d){d=document.createElement("div");d.id="ts";document.body.appendChild(d)}d.textContent=m;d.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>d.hidden=true,3500)};
+setTimeout(hideLd,900);
+function route(){const a=location.hash==="#about";$("home").hidden=a;$("about").hidden=!a;$("n1").className=a?"":"on";$("n2").className=a?"on":""}
+addEventListener("hashchange",route);route();
+$("th").onclick=e=>{e.preventDefault();const r=document.documentElement,d=(r.dataset.theme||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light"))==="dark";r.dataset.theme=d?"light":"dark"};
+const DZ="📎 Click, drag & drop, or paste an image, PDF or text file";
+function setFile(f){file=f||null;$("dz").textContent=file?"✅ "+file.name:DZ;$("dz").classList.toggle("has",!!file);if(file)run()}
+$("dz").textContent=DZ;
+$("dz").onclick=()=>$("fi").click();
+$("fi").onchange=e=>{setFile(e.target.files[0]);e.target.value=""};
+["dragover","dragenter"].forEach(n=>$("dz").addEventListener(n,e=>{e.preventDefault();$("dz").classList.add("dg")}));
+["dragleave","drop"].forEach(n=>$("dz").addEventListener(n,e=>{e.preventDefault();$("dz").classList.remove("dg")}));
+$("dz").addEventListener("drop",e=>{const f=e.dataTransfer.files[0];if(f)setFile(f)});
+addEventListener("paste",e=>{const f=[...(e.clipboardData?.files||[])][0];if(f&&f.type.startsWith("image/")){e.preventDefault();setFile(f)}});
+$("go").onclick=()=>run();$("rg").onclick=()=>run();
+$("cl").onclick=reset;$("nw").onclick=()=>{reset();scrollTo({top:0,behavior:"smooth"})};
+function reset(){stopM();file=null;D=null;$("tx").value="";$("er").textContent="";$("dz").textContent=DZ;$("dz").classList.remove("has");$("out").hidden=true;$("vw").innerHTML=""}
+$("sm").onclick=()=>{file=null;$("dz").textContent=DZ;$("dz").classList.remove("has");$("tx").value="Photosynthesis is the process plants use to turn light into chemical energy. It takes place in chloroplasts, which contain the green pigment chlorophyll. In the light-dependent reactions, chlorophyll absorbs sunlight and splits water into oxygen, protons and electrons. The oxygen is released into the air. The energy captured is stored in ATP and NADPH. In the Calvin cycle, the plant uses ATP and NADPH to convert carbon dioxide into glucose. Glucose feeds the plant and is stored as starch. About 6 molecules of carbon dioxide and 6 molecules of water produce 1 molecule of glucose and 6 molecules of oxygen. Light intensity, temperature and carbon dioxide level all affect the rate of photosynthesis.";run()};
+$("dl").onclick=()=>{if(!D)return;const x=`${D.title}\n\n${D.summary}\n\nKEY POINTS\n${(D.points||[]).map(p=>`- ${p.heading}: ${p.text}`).join("\n")}\n\nSTEPS\n${(D.flow||[]).map((f,i)=>`${i+1}. ${f.step} - ${f.detail}`).join("\n")}\n\nFLASHCARDS\n${(D.cards||[]).map(c=>`Q: ${c.q}\nA: ${c.a}`).join("\n\n")}\n\n— Made with Visual Learn`;
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([x],{type:"text/plain;charset=utf-8"}));a.download="visual-learn-notes.txt";document.body.appendChild(a);a.click();a.remove();toast("Saved ✅")};
+function local(x){const S=x.replace(/\s+/g," ").match(/[^.!?؟۔\n]+[.!?؟۔]?/g)?.map(s=>s.trim()).filter(s=>s.length>15)||[x.slice(0,200)],W={},stop=/^(the|and|for|that|with|this|from|are|was|were|will|into|its|their|can|has|have|use|uses|all|each|also|which|they|them|these|those|about|than|then|when|what|who|how|why|for|you|your|ال|في|من|على|إلى|عن|هذا|هذه|ذلك|التي|الذي|كان|أن|إن|مع|أو|ثم)$/i;
+ x.toLowerCase().match(/[\p{L}]{4,}/gu)?.forEach(w=>{if(!stop.test(w))W[w]=(W[w]||0)+1});
+ const kw=Object.keys(W).sort((a,b)=>W[b]-W[a]).slice(0,8),em=["💡","🔬","🌍","⚙️","📌","🧩","🎯","📈"],cut=(s,n)=>s.split(" ").slice(0,n).join(" ");
+ const sc=S.map(s=>[s,(s.toLowerCase().match(/[\p{L}]{4,}/gu)||[]).reduce((a,w)=>a+(W[w]||0),0)/Math.sqrt(s.length)]);
+ const top=[...sc].sort((a,b)=>b[1]-a[1]).slice(0,6).map(z=>z[0]),ord=S.filter(s=>top.includes(s));
+ return{title:cut(S[0],8),summary:ord.slice(0,4).join(" "),stats:(x.match(/\d+(\.\d+)?\s?%?/g)||[]).slice(0,4).map(n=>({value:n.trim(),label:"mentioned in the lesson"})),
+ points:ord.map((s,i)=>({emoji:em[i%8],heading:cut(s,4),text:s})),
+ mind:{center:kw[0]||"Lesson",branches:kw.slice(1,6).map(k=>({label:k,children:S.filter(s=>s.toLowerCase().includes(k)).slice(0,3).map(s=>cut(s,4))}))},
+ flow:S.slice(0,6).map((s,i)=>({step:cut(s,5),detail:s})),cards:ord.map(s=>({q:"Explain: "+cut(s,5)+"…",a:s}))}}
+const b64=f=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result.split(",")[1]);r.onerror=no;r.readAsDataURL(f)});
+async function prep(f){if(f.type==="application/pdf")return{media_type:f.type,data:await b64(f)};
+ const bm=await createImageBitmap(f),s=Math.min(1,1600/Math.max(bm.width,bm.height)),c=document.createElement("canvas");c.width=Math.round(bm.width*s);c.height=Math.round(bm.height*s);c.getContext("2d").drawImage(bm,0,0,c.width,c.height);return{media_type:"image/jpeg",data:c.toDataURL("image/jpeg",.85).split(",")[1]}}
+async function run(){
+ $("er").textContent="";const t=$("tx").value.trim();let att=null,body=t;
+ try{
+  if(file){if(file.type.startsWith("image/")||file.type==="application/pdf")att=file;else body=((await file.text()).slice(0,30000)+"\n"+t).trim()}
+  if(!body&&!att){$("er").textContent="Upload a lesson or paste text first.";return}
+  $("go").disabled=true;showLd("Analyzing your lesson…");
+  let r=null,note="";
+  try{const res=await fetch("/api/analyze",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text:body,file:att?await prep(att):null})}),j=await res.json();
+   if(j.data)r=j.data;else{if(att)throw new Error(j.error||"AI request failed");note=j.error||"Quick local analysis."}}
+  catch(e){if(att)throw e;note="AI server unreachable, so this is a quick local analysis."}
+  D=r||local(body);D.mind=D.mind||{center:D.title,branches:[]};D.mind.branches=D.mind.branches||[];
+  show();if(note)toast(note);
+ }catch(e){$("er").textContent="Something went wrong: "+(e&&e.message||e)}
+ $("go").disabled=false;hideLd();
 }
-function auth(){
- $('#m').innerHTML=`<h2>${t('login')}</h2>${inp('email','email')}${inp('password','password')}<button id="login">${t('login')}</button>
- <section><h3>${t('reg')}</h3>${inp('name')}<label>${t('role')}<select id="role">${['patient','doctor','hospital'].map(r=>`<option value="${r}">${t(r)}</option>`).join('')}</select></label>${inp('license')}<button id="reg">${t('reg')}</button></section>`;
- const go=p=>async()=>{await api(p,{email:$('#email').value,password:$('#password').value,name:$('#name').value,role:$('#role').value,license:$('#license').value});render()};
- on('#login',go('login'));on('#reg',go('register'));
+function show(){
+ const sel=[...document.querySelectorAll("#ch input:checked")].map(i=>i.value);let ks=K.filter(k=>sel.includes(k[0]));if(!ks.length)ks=K;
+ $("out").hidden=false;$("ot").textContent=D.title||"Your lesson";
+ $("tb").innerHTML=ks.map((k,i)=>`<button data-k="${k[0]}" class="${i?"":"on"}">${k[1]}</button>`).join("");
+ $("tb").onclick=e=>{const b=e.target.closest("button");if(!b)return;[...$("tb").children].forEach(x=>x.classList.toggle("on",x===b));draw(b.dataset.k)};
+ draw(ks[0][0]);$("out").scrollIntoView({behavior:"smooth"});
 }
-function patient(me){
- const p=me.profile;
- $('#m').innerHTML=`<h2>${esc(me.name)}</h2>${Date.now()-new Date(me.updated)>15552e6?`<p class="warn">${t('stale')}</p>`:''}<small>${t('updated')}: ${when(me.updated)}</small><br>
- <img id="qr" src="${me.qr}" alt="QR"><br><button id="print">${t('print')}</button><a href="${me.qr}" download="lifekey-qr.png"><button class="alt">${t('dl')}</button></a><button id="revoke" class="alt">${t('revoke')}</button>
- <div class="card"><b>✚ LIFEKEY: ${esc(me.name)}</b><br><img src="${me.qr}" width="140"><br>${['blood','diseases','allergies','meds','emergency'].map(k=>`<b>${t(k)}:</b> ${esc(p[k])}<br>`).join('')}<small>${t('updated')}: ${when(me.updated)}</small></div>
- <section>${F.map(k=>['dob','gender','blood','phone','address'].includes(k)?inp(k,k==='dob'?'date':'text',p[k]):`<label>${t(k)}<textarea id="${k}">${esc(p[k])}</textarea></label>`).join('')}
- <label><input id="share" type="checkbox" style="width:auto" ${me.share?'checked':''}> ${t('share')}</label><br><button id="save">${t('save')}</button></section>
- <section><h3>${t('docs')}</h3><input type="file" id="file" accept=".pdf,image/*">${me.docs.map(d=>`<div class="row"><a href="/api/doc?id=${d.id}">${esc(d.name)}</a><button class="alt" data-del="${d.id}">${t('del')}</button></div>`).join('')}</section>
- <section><h3>${t('logs')}</h3>${me.logs.map(l=>`<div class="row"><span>${esc(l.who)}: ${esc(l.reason)}</span><small>${when(l.at)}</small></div>`).join('')}</section>`;
- on('#print',()=>print());
- on('#save',async()=>{await api('profile',{profile:Object.fromEntries(F.map(k=>[k,$('#'+k).value])),share:$('#share').checked});alert(t('saved'));render()});
- on('#revoke',async()=>{if(confirm(t('sure'))){await api('revoke',{});render()}});
- $('#file').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=act(async()=>{await api('upload',{name:f.name,data:r.result.split(',')[1]});render()});r.readAsDataURL(f)};
- document.querySelectorAll('[data-del]').forEach(b=>b.onclick=act(async()=>{await api('delete',{id:+b.dataset.del});render()}));
+function draw(k){const v=$("vw");stopM();
+ if(k==="motion")motion();
+ else if(k==="info")v.innerHTML=`<div class="stats">${(D.stats||[]).map(s=>`<div class="st"><b>${E(s.value)}</b>${E(s.label)}</div>`).join("")}</div><div class="grid">${(D.points||[]).map(p=>`<div class="pt"><div class="e">${E(p.emoji)}</div><h3>${E(p.heading)}</h3><p>${E(p.text)}</p></div>`).join("")}</div>`;
+ else if(k==="sum")v.innerHTML=`<div class="card"><p>${E(D.summary)}</p><ul>${(D.points||[]).map(p=>`<li><b>${E(p.heading)}:</b> ${E(p.text)}</li>`).join("")}</ul></div>`;
+ else if(k==="flow")v.innerHTML=`<div class="card flow">${(D.flow||[]).map((f,i)=>`<div class="fl"><i>${i+1}</i><div><b>${E(f.step)}</b><br><span style="color:var(--mut)">${E(f.detail)}</span></div></div>`).join("")}</div>`;
+ else if(k==="cards"){v.innerHTML=`<div class="grid">${(D.cards||[]).map(c=>`<div class="fc"><div><span><b>${E(c.q)}</b></span><span>${E(c.a)}</span></div></div>`).join("")}</div><p style="color:var(--mut)">Tap a card to flip it.</p>`;v.onclick=e=>{const c=e.target.closest(".fc");if(c)c.classList.toggle("f")}}
+ else mind();
+ if(k!=="cards")v.onclick=null}
+let M={i:0,play:false,t:null,voice:false,sp:1,N:[],el:[]};
+function stopM(){clearTimeout(M.t);M.play=false;try{speechSynthesis.cancel()}catch(e){}}
+function motion(){
+ const pts=D.points||[],fl=D.flow||[],st=D.stats||[],ca=(D.cards||[]).slice(0,3),mm=D.mind||{},br=mm.branches||[],S=[],N=[];
+ S.push(`<div class="big">🎓</div><h2 class="rv" style="--i:1">${E(D.title)}</h2>`);N.push(D.title||"");
+ if(D.summary){S.push(`<div class="big">📝</div><p class="rv" style="--i:1;max-width:640px">${E(D.summary)}</p>`);N.push(D.summary)}
+ if(st.length){S.push(`<div class="r2">${st.map((s,i)=>`<div class="rv cp" style="--i:${i}"><b style="font-size:1.6rem">${E(s.value)}</b><br>${E(s.label)}</div>`).join("")}</div>`);N.push(st.map(s=>s.value+" "+s.label).join(". "))}
+ pts.forEach(p=>{S.push(`<div class="big">${E(p.emoji)}</div><h2 class="rv">${E(p.heading)}</h2><p class="rv" style="--i:2;max-width:620px">${E(p.text)}</p>`);N.push(p.heading+". "+p.text)});
+ if(br.length){S.push(`<div class="pulse">${E(mm.center)}</div><div class="r2">${br.map((b,i)=>`<div class="rv cp" style="--i:${i+1}">${E(b.label)}</div>`).join("")}</div>`);N.push((mm.center||"")+": "+br.map(b=>b.label).join(", "))}
+ if(fl.length){S.push(`<div class="fls">${fl.map((f,i)=>`<div class="rv" style="--i:${i*2}"><i>${i+1}</i>${E(f.step)}</div>`).join("")}</div>`);N.push(fl.map((f,i)=>(i+1)+". "+f.step+". "+f.detail).join(" "))}
+ ca.forEach(c=>{S.push(`<div class="big">❓</div><h3 class="rv">${E(c.q)}</h3><p class="rv" style="--i:6;font-weight:700;max-width:620px">✅ ${E(c.a)}</p>`);N.push(c.q+" "+c.a)});
+ S.push(`<div class="big">🎉</div><h2 class="rv" style="--i:1">Well done!</h2>`);N.push("Well done!");
+ M={i:0,play:true,t:null,voice:M.voice,sp:M.sp,N:N};
+ $("vw").innerHTML=`<div class="stage">${S.map(h=>`<div class="scene">${h}</div>`).join("")}</div><div class="pg"><i id="pgb"></i></div><div class="bar" style="margin-top:12px;justify-content:center"><button class="sm" id="mb">⏮</button><button class="sm" id="mpl">⏸ Pause</button><button class="sm" id="mn">⏭</button><button class="sm" id="mv"></button><select class="sm" id="ms"><option value=".75">0.75×</option><option value="1">1×</option><option value="1.5">1.5×</option></select></div>`;
+ M.el=[...document.querySelectorAll(".scene")];$("ms").value=M.sp;
+ const lang=/[\u0600-\u06FF]/.test((D.title||"")+(D.summary||""))?"ar":"en-US",vb=()=>$("mv").textContent=M.voice?"🔊 Voice on":"🔇 Voice off";vb();
+ const go=i=>{clearTimeout(M.t);try{speechSynthesis.cancel()}catch(e){}M.i=Math.max(0,Math.min(i,M.el.length-1));M.el.forEach((e,j)=>e.classList.toggle("on",j===M.i));$("pgb").style.width=((M.i+1)/M.el.length*100)+"%";if(M.play)sched()};
+ const next=()=>{if(M.i<M.el.length-1)go(M.i+1);else{M.play=false;$("mpl").textContent="↻ Replay"}};
+ const sched=()=>{const n=M.N[M.i]||"";if(M.voice&&window.speechSynthesis){const u=new SpeechSynthesisUtterance(n);u.lang=lang;u.rate=M.sp;u.onend=()=>{if(M.play)M.t=setTimeout(next,600)};speechSynthesis.speak(u)}else M.t=setTimeout(next,Math.max(3800,n.length*65)/M.sp)};
+ $("mb").onclick=()=>go(M.i-1);$("mn").onclick=()=>go(M.i+1);
+ $("mpl").onclick=()=>{if(M.play){M.play=false;clearTimeout(M.t);try{speechSynthesis.cancel()}catch(e){}$("mpl").textContent="▶ Play"}else{M.play=true;$("mpl").textContent="⏸ Pause";if(M.i>=M.el.length-1&&$("mpl").dataset.r!=="0"){go(0)}else go(M.i)}};
+ $("mv").onclick=()=>{M.voice=!M.voice;vb();if(M.play)go(M.i)};
+ $("ms").onchange=e=>{M.sp=+e.target.value;if(M.play)go(M.i)};
+ go(0);
 }
-async function emergency(token){
- const m=$('#m');
- try{const d=await api('emergency',{token}),p=d.profile,age=p.dob?Math.floor((Date.now()-new Date(p.dob))/31557600000):'?';
- m.innerHTML=`<div class="band"><div><h2>${esc(d.name)}</h2>${t('age')}: ${age}</div><div><small>${t('blood')}</small><div class="blood">${esc(p.blood||'?')}</div></div></div>
- <p class="warn">${t('unver')}<br>${t('updated')}: ${when(d.updated)}<br>${t('report')}</p>${rows(p)}
- ${d.docs.map(x=>`<div class="row"><a href="/api/doc?id=${x.id}&t=${esc(d.token)}">${esc(x.name)}</a></div>`).join('')}`}
- catch(e){m.innerHTML=`<p class="warn">${esc(e.message)}</p>`}
-}
-$('#lang').onclick=()=>{L=localStorage.lang=L==='ar'?'en':'ar';render()};
-$('#out').onclick=act(async()=>{await api('logout',{});location.hash='';render()});
-onhashchange=render;render();
+function mind(){const m=D.mind||{center:D.title,branches:[]},cx=400,cy=300,n=m.branches.length||1,cl=["#2fa8e0","#3b5fd0","#17a589","#e67e22","#8e44ad","#d64580"],cut=s=>{s=String(s??"");return s.length>24?s.slice(0,23)+"…":s};
+ let s=`<svg viewBox="0 0 800 600" font-family="system-ui,sans-serif" text-anchor="middle">`;
+ m.branches.forEach((b,i)=>{const a=i/n*6.283-1.57,x=cx+Math.cos(a)*165,y=cy+Math.sin(a)*165,c=cl[i%6];
+  s+=`<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="${c}" stroke-width="3"/>`;
+  (b.children||[]).forEach((ch,j,arr)=>{const a2=a+(j-(arr.length-1)/2)*.42,x2=cx+Math.cos(a2)*295,y2=cy+Math.sin(a2)*250;
+   s+=`<line x1="${x}" y1="${y}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="1.5"/><rect x="${x2-60}" y="${y2-13}" width="120" height="26" rx="13" fill="var(--card)" stroke="${c}"/><text x="${x2}" y="${y2+4}" font-size="10.5" fill="var(--tx)">${E(cut(ch))}</text>`});
+  s+=`<rect x="${x-52}" y="${y-16}" width="104" height="32" rx="16" fill="${c}"/><text x="${x}" y="${y+4}" font-size="12" font-weight="700" fill="#fff">${E(cut(b.label))}</text>`});
+ s+=`<ellipse cx="${cx}" cy="${cy}" rx="72" ry="38" fill="url(#g)"/><defs><linearGradient id="g"><stop offset="0" stop-color="#2fa8e0"/><stop offset="1" stop-color="#3b5fd0"/></linearGradient></defs><text x="${cx}" y="${cy+4}" font-size="13" font-weight="700" fill="#fff">${E(cut(m.center))}</text></svg>`;
+ $("vw").innerHTML=`<div class="card mm">${s}</div>`}
 </script></body></html>
